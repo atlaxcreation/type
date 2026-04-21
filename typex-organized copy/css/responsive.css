@@ -1,0 +1,91 @@
+/* ═══════════════════════════════════════════
+   responsive.css — Mobile & tablet styles
+   Edit this file to change:
+   - When ad columns hide (default: 720px)
+   - Mobile font sizes
+   - Mobile grid layouts
+═══════════════════════════════════════════ */
+
+/* ── Tablet (900px and below) ─────────────── */
+@media (max-width: 900px) {
+  .ad-side {
+    width: 120px;
+    min-width: 100px;
+  }
+}
+
+/* ── Mobile (720px and below) ─────────────── */
+@media (max-width: 720px) {
+
+  /* Hide side ad columns on mobile */
+  .ad-side {
+    display: none;
+  }
+
+  /* More padding on small screens */
+  #main {
+    padding: 14px 12px;
+  }
+
+  /* Stack topbar vertically */
+  .topbar {
+    flex-direction: column;
+  }
+
+  /* 2-column result grid instead of 4 */
+  .rg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Single column for chart + leaderboard */
+  .tcol {
+    grid-template-columns: 1fr;
+  }
+
+  /* 2-column profile stats instead of 4 */
+  .profile-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ── Small phones (480px and below) ──────── */
+@media (max-width: 480px) {
+
+  /* Smaller pill buttons */
+  .pill {
+    font-size: 10px;
+    padding: 4px 9px;
+  }
+
+  /* Smaller word display */
+  #word-box {
+    font-size: 17px;
+  }
+
+  /* Smaller stat numbers */
+  .sc .v {
+    font-size: 18px;
+  }
+
+  /* Stack share card vertically */
+  .share-card {
+    flex-direction: column;
+  }
+
+  /* Smaller modal */
+  .modal {
+    padding: 24px 18px;
+  }
+}
+
+/* ── Very small phones (360px and below) ─── */
+@media (max-width: 360px) {
+  .pill {
+    font-size: 9px;
+    padding: 3px 7px;
+  }
+
+  #word-box {
+    font-size: 15px;
+  }
+}

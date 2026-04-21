@@ -1,0 +1,142 @@
+/* ═══════════════════════════════════════════
+   game.css — Typing game area styles
+   Edit this file to change:
+   - Word display font size
+   - Correct / wrong letter colours
+   - Caret (cursor) colour and animation
+   - Stats bar style
+   - Progress bar style
+   - Text input style
+═══════════════════════════════════════════ */
+
+/* ── Stats bar (WPM / Raw / Acc / Timer) ──── */
+.stats-strip {
+  display: flex;
+  margin-bottom: 10px;
+}
+
+.sc {
+  flex: 1;
+  padding: 11px 14px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+}
+
+.sc:first-child { border-radius: var(--radius-lg) 0 0 var(--radius-lg); }
+.sc:last-child  { border-radius: 0 var(--radius-lg) var(--radius-lg) 0; border-left: none; text-align: right; }
+.sc:not(:first-child):not(:last-child) { border-left: none; }
+
+.sc .v {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--txt);
+  display: block;
+  line-height: 1;
+}
+
+.sc .l {
+  font-size: 10px;
+  color: var(--txt3);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-top: 3px;
+}
+
+/* ── Progress bar ─────────────────────────── */
+#prog-wrap {
+  height: 3px;
+  background: var(--glass);
+  border-radius: 2px;
+  margin-bottom: 10px;
+}
+
+#prog-bar {
+  height: 3px;
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.4s linear, background 0.5s;
+  background: linear-gradient(90deg, var(--acc1), var(--acc2));
+}
+
+/* ── Word display area ────────────────────── */
+#word-box {
+  font-size: 20px;       /* ← Change font size here */
+  line-height: 2.1;
+  color: var(--txt3);
+  min-height: 124px;
+  max-height: 128px;
+  overflow: hidden;
+  word-break: break-all;
+  margin-bottom: 10px;
+  user-select: none;
+}
+
+/* Correct letter colour */
+.letter.ok  { color: var(--ok); }
+
+/* Wrong letter colour */
+.letter.bad { color: var(--bad); }
+
+/* ── Blinking caret cursor ────────────────── */
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: linear-gradient(180deg, var(--acc1), var(--acc2));
+  vertical-align: text-bottom;
+  position: relative;
+  top: 2px;
+  animation: blink 1s step-end infinite;
+  box-shadow: 0 0 8px var(--acc1);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ── Text input row ───────────────────────── */
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+#ti {
+  flex: 1;
+  font-size: 14px;
+  font-family: 'JetBrains Mono', monospace;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  background: var(--glass2);
+  border: 1px solid var(--border);
+  color: var(--txt);
+  outline: none;
+  transition: var(--transition);
+}
+
+#ti::placeholder { color: var(--txt3); }
+
+#ti:focus {
+  border-color: var(--acc1);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.09);
+}
+
+/* ── Custom text textarea ─────────────────── */
+#custom-input {
+  width: 100%;
+  font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  background: var(--glass2);
+  border: 1px solid var(--border);
+  color: var(--txt);
+  outline: none;
+  resize: vertical;
+  min-height: 72px;
+  margin-bottom: 8px;
+  display: none;
+}
+
+#custom-input::placeholder { color: var(--txt3); }

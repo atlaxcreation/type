@@ -1,0 +1,132 @@
+/* ═══════════════════════════════════════════
+   profile.css — User profile panel styles
+   Edit this file to change:
+   - Profile card layout
+   - Avatar size and style
+   - Stats card grid
+   - History list row styles
+═══════════════════════════════════════════ */
+
+/* ── Profile panel wrapper ────────────────── */
+#profile-panel {
+  display: none; /* shown by JS when user clicks "My Profile" */
+  margin-bottom: 12px;
+}
+
+/* ── Header card with avatar + username ───── */
+.profile-header {
+  background: var(--acc3);
+  border: 1px solid var(--acc1);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ── Avatar circle ────────────────────────── */
+.profile-avatar-big {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--acc1), var(--acc2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #fff;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.profile-info {
+  flex: 1;
+  margin-left: 12px;
+}
+
+.profile-username {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--txt);
+}
+
+.profile-joined {
+  font-size: 11px;
+  color: var(--txt3);
+  margin-top: 2px;
+}
+
+/* ── 4-stat summary cards ─────────────────── */
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.ps-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.ps-val {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--txt);
+}
+
+.ps-lbl {
+  font-size: 10px;
+  color: var(--txt3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+/* ── Test history list ────────────────────── */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* Scrollbar style for history list */
+.history-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.history-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+/* Individual history row */
+.history-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 11px;
+  gap: 6px;
+  flex-wrap: wrap;
+  transition: border-color 0.15s;
+}
+
+.history-row:hover {
+  border-color: var(--acc1);
+}

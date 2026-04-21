@@ -1,0 +1,94 @@
+/* ═══════════════════════════════════════════
+   layout.css — Page layout & structure
+   Edit this file to change:
+   - Side ad column width
+   - Main content padding
+   - Footer styles
+═══════════════════════════════════════════ */
+
+/* ── Main 3-column layout ─────────────────── */
+.layout {
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+}
+
+/* ── Main content column ─────────────────── */
+#main {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Footer ──────────────────────────────── */
+footer {
+  text-align: center;
+  padding: 18px 12px;
+  font-size: 11px;
+  color: var(--txt3);
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+footer a {
+  color: var(--acc1);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* ── Reusable glass panel ─────────────────── */
+.panel {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+}
+
+.pt {
+  font-size: 10px;
+  color: var(--txt3);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-bottom: 10px;
+}
+
+/* ── Generic icon button ─────────────────── */
+.ibtn {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--glass);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--txt2);
+  font-family: 'JetBrains Mono', monospace;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.ibtn:hover {
+  background: var(--acc3);
+  border-color: var(--acc1);
+  color: var(--txt);
+}
+
+.sep {
+  width: 1px;
+  height: 16px;
+  background: var(--border);
+}
+
+.empty-msg {
+  font-size: 11px;
+  color: var(--txt3);
+  padding: 4px 0;
+}

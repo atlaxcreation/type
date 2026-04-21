@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Free Typing Practice | TypeX</title>
+
+  <!-- ═══════════════════════════════════════════════
+       SEO META TAGS — Edit these with your real domain
+  ═══════════════════════════════════════════════ -->
+  <meta name="description" content="TypeX - Free typing practice to improve your WPM speed and accuracy. Timed tests, leaderboards, and progress tracking."/>
+  <meta name="keywords" content="free typing practice, typing speed test, WPM test, typing test online, improve typing speed, typing game"/>
+  <meta name="author" content="TypeX"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://yourdomain.com/"/>
+
+  <!-- Open Graph (Social Sharing) -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Free Typing Practice | TypeX"/>
+  <meta property="og:description" content="Improve your typing speed for free. WPM test with leaderboards and progress tracking."/>
+  <meta property="og:url" content="https://yourdomain.com/"/>
+  <meta property="og:image" content="https://yourdomain.com/assets/og-image.png"/>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌨️</text></svg>"/>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <!-- ═══════════════════════════════════════════════
+       STEP 1: PASTE YOUR GOOGLE ADSENSE SCRIPT BELOW
+       (Get this from adsense.google.com after approval)
+
+       <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  ═══════════════════════════════════════════════ -->
+
+  <!-- ═══════════════════════════════════════════════
+       STEP 2: PASTE YOUR GOOGLE ANALYTICS SCRIPT BELOW
+       (Get this from analytics.google.com)
+
+       <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+       <script>
+         window.dataLayer = window.dataLayer || [];
+         function gtag(){dataLayer.push(arguments);}
+         gtag('js', new Date());
+         gtag('config', 'G-XXXXXXXXXX');
+       </script>
+  ═══════════════════════════════════════════════ -->
+
+  <!-- TypeX Stylesheets -->
+  <link rel="stylesheet" href="css/reset.css"/>
+  <link rel="stylesheet" href="css/variables.css"/>
+  <link rel="stylesheet" href="css/layout.css"/>
+  <link rel="stylesheet" href="css/modal.css"/>
+  <link rel="stylesheet" href="css/topbar.css"/>
+  <link rel="stylesheet" href="css/game.css"/>
+  <link rel="stylesheet" href="css/results.css"/>
+  <link rel="stylesheet" href="css/profile.css"/>
+  <link rel="stylesheet" href="css/ads.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     AUTH MODAL — Login & Sign Up popup
+═══════════════════════════════════════════════════════ -->
+<div class="modal-overlay hidden" id="auth-modal">
+  <div class="modal">
+    <button class="close-modal" id="close-auth">✕</button>
+    <div class="modal-logo">Type<span class="brand-x">X</span></div>
+    <div class="modal-sub">free typing practice</div>
+
+    <div class="modal-tabs">
+      <div class="mtab active" data-tab="login">Login</div>
+      <div class="mtab" data-tab="signup">Sign Up</div>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="login-form">
+      <div class="field-group">
+        <div>
+          <div class="field-label">Username</div>
+          <input class="field-input" id="l-user" type="text" placeholder="Your username"
+            autocomplete="off" autocorrect="off" autocapitalize="off"/>
+        </div>
+        <div>
+          <div class="field-label">Password</div>
+          <div class="field-wrap">
+            <input class="field-input" id="l-pass" type="password" placeholder="Your password"/>
+            <button class="field-icon" onclick="togglePass('l-pass', this)" type="button">👁</button>
+          </div>
+        </div>
+      </div>
+      <button class="auth-btn" id="do-login">Login to TypeX</button>
+      <div class="auth-divider">or</div>
+      <button class="guest-btn" id="guest-btn">Continue as Guest</button>
+      <div class="auth-msg" id="login-msg"></div>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="signup-form" style="display:none">
+      <div class="field-group">
+        <div>
+          <div class="field-label">Username</div>
+          <input class="field-input" id="s-user" type="text" placeholder="Min 3 characters"
+            autocomplete="off" autocorrect="off" autocapitalize="off"/>
+        </div>
+        <div>
+          <div class="field-label">Email</div>
+          <input class="field-input" id="s-email" type="email" placeholder="your@email.com"/>
+        </div>
+        <div>
+          <div class="field-label">Password</div>
+          <div class="field-wrap">
+            <input class="field-input" id="s-pass" type="password" placeholder="Min 6 characters"/>
+            <button class="field-icon" onclick="togglePass('s-pass', this)" type="button">👁</button>
+          </div>
+        </div>
+        <div>
+          <div class="field-label">Confirm Password</div>
+          <div class="field-wrap">
+            <input class="field-input" id="s-pass2" type="password" placeholder="Repeat password"/>
+            <button class="field-icon" onclick="togglePass('s-pass2', this)" type="button">👁</button>
+          </div>
+        </div>
+      </div>
+      <button class="auth-btn" id="do-signup">Create Account</button>
+      <div class="auth-msg" id="signup-msg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MAIN PAGE
+═══════════════════════════════════════════════════════ -->
+<div id="page">
+<div class="layout">
+
+  <!-- ── LEFT AD COLUMN ── -->
+  <div class="ad-side">
+    <div class="ad-block ad-banner-top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <rect x="2" y="2" width="20" height="16" rx="3" stroke="rgba(148,163,184,0.5)" stroke-width="1.2"/>
+      </svg>
+      <div>
+        <div class="ad-label">Banner Ad</div>
+        <div class="ad-size">320×50</div>
+      </div>
+    </div>
+    <!--
+      REPLACE THIS DIV WITH YOUR ADSENSE TAG:
+      <ins class="adsbygoogle"
+           style="display:block;width:160px;height:600px"
+           data-ad-client="ca-pub-XXXX"
+           data-ad-slot="YOUR_SLOT_ID">
+      </ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+    <div class="ad-block ad-tall">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <rect x="4" y="1" width="16" height="22" rx="3" stroke="rgba(148,163,184,0.5)" stroke-width="1.2"/>
+        <path d="M8 6h8M8 10h8M8 14h5" stroke="rgba(148,163,184,0.5)" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <div class="ad-label">Skyscraper<br/>160×600<br/><br/>Google AdSense</div>
+      <div class="ad-size">Sponsored</div>
+    </div>
+    <div class="ad-block ad-square">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <rect x="2" y="2" width="20" height="20" rx="3" stroke="rgba(148,163,184,0.5)" stroke-width="1.2"/>
+      </svg>
+      <div class="ad-label">Square<br/>300×250</div>
+      <div class="ad-size">AdSense</div>
+    </div>
+  </div>
+
+  <!-- ── MAIN CONTENT ── -->
+  <div id="main">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div>
+        <div class="brand-name">Type<span class="brand-x" id="brand-x">X</span></div>
+        <div class="brand-sub">free typing practice</div>
+      </div>
+      <div class="topbar-right">
+        <div class="controls">
+          <!-- MODE BUTTONS -->
+          <div class="pill-row" id="mode-grp">
+            <button class="pill active" data-mode="words">words</button>
+            <button class="pill" data-mode="numbers">numbers</button>
+            <button class="pill" data-mode="punct">punct</button>
+            <button class="pill" data-mode="code">code</button>
+            <button class="pill" data-mode="custom">custom</button>
+          </div>
+          <div class="sep"></div>
+          <!-- TIME BUTTONS -->
+          <div class="pill-row" id="time-grp">
+            <button class="pill active" data-time="15">15s</button>
+            <button class="pill" data-time="30">30s</button>
+            <button class="pill" data-time="60">60s</button>
+            <button class="pill" data-time="120">120s</button>
+          </div>
+        </div>
+        <!-- USER AREA (login button or username pill) -->
+        <div id="user-area">
+          <button class="login-btn" id="show-auth-btn">Login / Sign Up</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- THEME SWITCHER -->
+    <div class="theme-row">
+      <span class="theme-label">theme</span>
+      <div id="theme-bar"></div>
+    </div>
+
+    <!-- USER PROFILE PANEL (shown when logged in and clicked) -->
+    <div id="profile-panel">
+      <div class="profile-header">
+        <div style="display:flex;align-items:center">
+          <div class="profile-avatar-big" id="prof-avatar">TX</div>
+          <div class="profile-info">
+            <div class="profile-username" id="prof-username">Username</div>
+            <div class="profile-joined" id="prof-joined">Joined today</div>
+          </div>
+        </div>
+        <button class="ibtn" id="hide-profile-btn">▲ hide</button>
+      </div>
+      <div class="profile-stats">
+        <div class="ps-card"><div class="ps-val" id="ps-tests">0</div><div class="ps-lbl">Tests</div></div>
+        <div class="ps-card"><div class="ps-val" id="ps-best">0</div><div class="ps-lbl">Best WPM</div></div>
+        <div class="ps-card"><div class="ps-val" id="ps-avg">0</div><div class="ps-lbl">Avg WPM</div></div>
+        <div class="ps-card"><div class="ps-val" id="ps-acc">0%</div><div class="ps-lbl">Avg Acc</div></div>
+      </div>
+      <div class="panel">
+        <div class="pt">Test History <span id="hist-count" style="opacity:0.5">(0 tests)</span></div>
+        <div class="history-list" id="history-list">
+          <div class="empty-msg">Complete a test to see your history.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE STATS BAR -->
+    <div class="stats-strip">
+      <div class="sc"><span class="v" id="wpm-v">—</span><span class="l">wpm</span></div>
+      <div class="sc"><span class="v" id="raw-v">—</span><span class="l">raw</span></div>
+      <div class="sc"><span class="v" id="acc-v">—</span><span class="l">acc</span></div>
+      <div class="sc"><span class="v" id="timer-v">15</span><span class="l">time</span></div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div id="prog-wrap"><div id="prog-bar"></div></div>
+
+    <!-- CUSTOM TEXT INPUT (shown when custom mode selected) -->
+    <textarea id="custom-input" placeholder="Paste your own text here, then click start custom..."></textarea>
+    <div id="custom-btn-row" style="display:none; margin-bottom:8px">
+      <button class="ibtn" id="start-custom-btn">start custom</button>
+    </div>
+
+    <!-- TYPING AREA -->
+    <div id="word-box"></div>
+    <div class="input-row">
+      <input id="ti" type="text" placeholder="Start typing to begin..."
+        autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <button class="ibtn" id="restart-btn">restart</button>
+    </div>
+
+    <!-- RESULTS PANEL (shown after test ends) -->
+    <div id="results">
+      <div class="share-card">
+        <div class="share-brand">
+          <span class="share-logo">Type<span class="brand-x">X</span></span>
+          <span class="share-tag">result</span>
+          <span id="new-badge">🏆 new best!</span>
+        </div>
+        <div class="share-stats">
+          <div class="ss"><div class="sv" id="sc-wpm">0</div><div class="sl">wpm</div></div>
+          <div class="ss"><div class="sv" id="sc-acc">0%</div><div class="sl">acc</div></div>
+          <div class="ss"><div class="sv" id="sc-time">15s</div><div class="sl">time</div></div>
+          <div class="ss"><div class="sv" id="sc-mode">words</div><div class="sl">mode</div></div>
+        </div>
+      </div>
+
+      <div class="rg">
+        <div class="rc"><div class="rb" id="r-wpm">0</div><div class="rl">wpm</div></div>
+        <div class="rc"><div class="rb" id="r-raw">0</div><div class="rl">raw</div></div>
+        <div class="rc"><div class="rb" id="r-acc">0%</div><div class="rl">accuracy</div></div>
+        <div class="rc"><div class="rb" id="r-chars">0</div><div class="rl">chars</div></div>
+      </div>
+
+      <div class="tcol">
+        <div class="panel">
+          <div class="pt">WPM Over Time</div>
+          <svg id="chart-svg" width="100%" height="80px" style="overflow:visible;display:block"></svg>
+        </div>
+        <div class="panel">
+          <div class="pt">Session Leaderboard</div>
+          <div id="lb-list"></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:10px">
+        <div class="pt">Keyboard Heatmap — Red = Most Errors</div>
+        <div id="kbd"></div>
+      </div>
+
+      <div class="rbtns">
+        <button class="ibtn" id="again-btn">try again</button>
+        <button class="ibtn" id="share-result-btn">📋 copy result</button>
+      </div>
+    </div>
+
+    <!-- BOTTOM AD BANNER -->
+    <!--
+      REPLACE THIS DIV WITH YOUR ADSENSE TAG:
+      <ins class="adsbygoogle"
+           style="display:block;width:728px;height:90px"
+           data-ad-client="ca-pub-XXXX"
+           data-ad-slot="YOUR_SLOT_ID">
+      </ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+    <div id="ad-bot">
+      <span>Bottom Banner · 728×90 · Google AdSense Leaderboard</span>
+    </div>
+
+    <footer>
+      © 2025 <strong>TypeX</strong> · Free Typing Practice &nbsp;|&nbsp;
+      <a href="mailto:contact@yourdomain.com">Contact</a> &nbsp;|&nbsp;
+      <a href="privacy.html">Privacy Policy</a>
+    </footer>
+  </div>
+
+  <!-- ── RIGHT AD COLUMN ── -->
+  <div class="ad-side">
+    <div class="ad-block ad-banner-top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <rect x="2" y="2" width="20" height="16" rx="3" stroke="rgba(148,163,184,0.5)" stroke-width="1.2"/>
+      </svg>
+      <div>
+        <div class="ad-label">Banner Ad</div>
+        <div class="ad-size">320×50</div>
+      </div>
+    </div>
+    <!--
+      REPLACE THIS DIV WITH YOUR ADSENSE TAG:
+      <ins class="adsbygoogle" ...></ins>
+    -->
+    <div class="ad-block ad-tall">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <rect x="4" y="1" width="16" height="22" rx="3" stroke="rgba(148,163,184,0.5)" stroke-width="1.2"/>
+        <path d="M8 6h8M8 10h8M8 14h5" stroke="rgba(148,163,184,0.5)" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <div class="ad-label">Skyscraper<br/>160×600<br/><br/>Google AdSense</div>
+      <div class="ad-size">Sponsored</div>
+    </div>
+    <div class="ad-block ad-square">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <rect x="2" y="2" width="20" height="20" rx="3" stroke="rgba(148,163,184,0.5)" stroke-width="1.2"/>
+      </svg>
+      <div class="ad-label">Square<br/>300×250</div>
+      <div class="ad-size">AdSense</div>
+    </div>
+  </div>
+
+</div><!-- /layout -->
+</div><!-- /page -->
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT FILES — loaded in order
+     Edit js/themes.js  → to add/change colour themes
+     Edit js/words.js   → to add/change word lists
+     Edit js/auth.js    → to change login/signup logic
+     Edit js/game.js    → to change typing game logic
+     Edit js/ui.js      → to change UI interactions
+═══════════════════════════════════════════════════════ -->
+<script src="js/themes.js"></script>
+<script src="js/words.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+
+</body>
+</html>

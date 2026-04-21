@@ -1,0 +1,255 @@
+/* ═══════════════════════════════════════════
+   topbar.css — Top navigation bar styles
+   Edit this file to change:
+   - Brand name size and style
+   - Mode/time pill button styles
+   - Theme swatch dots
+   - User login button & username pill
+═══════════════════════════════════════════ */
+
+/* ── Top bar wrapper ──────────────────────── */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ── Brand logo ───────────────────────────── */
+.brand-name {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--txt);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+/* The "X" in TypeX — gradient colour */
+.brand-x {
+  background: linear-gradient(135deg, var(--acc1), var(--acc2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.brand-sub {
+  font-size: 10px;
+  color: var(--txt3);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* ── Right side of topbar ─────────────────── */
+.topbar-right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.controls {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* ── Mode & time pill buttons ─────────────── */
+.pill-row {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  color: var(--txt2);
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  transition: var(--transition);
+}
+
+.pill:hover,
+.pill.active {
+  background: var(--acc3);
+  border-color: var(--acc1);
+  color: var(--txt);
+}
+
+/* ── Theme colour swatches row ────────────── */
+.theme-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.theme-label {
+  font-size: 10px;
+  color: var(--txt3);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+
+#theme-bar {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+/* Individual colour swatch dot */
+.tsw {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: var(--transition);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.tsw:hover {
+  transform: scale(1.15);
+}
+
+.tsw.active {
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.15);
+}
+
+/* Tooltip on hover */
+.tsw .tip {
+  display: none;
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  white-space: nowrap;
+  color: var(--txt2);
+  background: rgba(0, 0, 0, 0.75);
+  padding: 2px 7px;
+  border-radius: 4px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.tsw:hover .tip {
+  display: block;
+}
+
+/* ── Login button (logged out) ────────────── */
+.login-btn {
+  font-size: 11px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--acc1), var(--acc2));
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  transition: opacity 0.15s;
+}
+
+.login-btn:hover {
+  opacity: 0.85;
+}
+
+/* ── Username pill (logged in) ────────────── */
+.user-pill-wrap {
+  position: relative;
+}
+
+.user-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.user-pill:hover {
+  background: var(--acc3);
+  border-color: var(--acc1);
+}
+
+/* Avatar circle with initials */
+.user-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #fff;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.user-name {
+  font-size: 11px;
+  color: var(--txt);
+  max-width: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Dropdown menu ────────────────────────── */
+.user-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: linear-gradient(135deg, rgba(10, 20, 50, 0.98), rgba(5, 14, 42, 0.98));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  min-width: 165px;
+  z-index: 50;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.user-menu.hidden {
+  display: none;
+}
+
+.um-item {
+  padding: 10px 16px;
+  font-size: 12px;
+  color: var(--txt2);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.um-item:last-child {
+  border-bottom: none;
+}
+
+.um-item:hover {
+  background: var(--acc3);
+  color: var(--txt);
+}
+
+.um-item.danger:hover {
+  background: rgba(248, 113, 113, 0.15);
+  color: var(--bad);
+}

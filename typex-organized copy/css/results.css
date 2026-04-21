@@ -1,0 +1,170 @@
+/* ═══════════════════════════════════════════
+   results.css — Results panel after test ends
+   Edit this file to change:
+   - Result card layout
+   - WPM chart area size
+   - Leaderboard row styles
+   - Keyboard heatmap key styles
+   - "New best!" badge colour
+═══════════════════════════════════════════ */
+
+/* ── Results panel wrapper ────────────────── */
+#results {
+  display: none; /* shown by JS after test ends */
+}
+
+/* ── Shareable result summary card ───────── */
+.share-card {
+  background: var(--acc3);
+  border: 1px solid var(--acc1);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.share-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.share-logo {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--txt);
+}
+
+.share-tag {
+  font-size: 10px;
+  color: var(--txt3);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.share-stats {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+/* Share stat item */
+.ss .sv {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--txt);
+  text-align: center;
+}
+
+.ss .sl {
+  font-size: 10px;
+  color: var(--txt3);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  text-align: center;
+}
+
+/* ── "🏆 New best!" badge ─────────────────── */
+#new-badge {
+  display: none; /* shown by JS when new record */
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: rgba(74, 222, 128, 0.15);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* ── 4-stat grid (WPM / Raw / Accuracy / Chars) ── */
+.rg {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.rc {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 8px;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+
+.rc:hover { border-color: var(--acc1); }
+
+.rb {
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--txt);
+}
+
+.rl {
+  font-size: 10px;
+  color: var(--txt3);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-top: 3px;
+}
+
+/* ── Two-column grid (chart + leaderboard) ── */
+.tcol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+/* ── Session leaderboard rows ─────────────── */
+.lb-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+}
+
+.lb-row:last-child { border-bottom: none; }
+.lb-rank  { color: var(--txt3); width: 22px; }
+.lb-wpm   { font-weight: 500; }
+.lb-meta  { color: var(--txt3); font-size: 10px; }
+
+/* ── Keyboard heatmap keys ────────────────── */
+.kbd-row {
+  display: flex;
+  gap: 3px;
+  justify-content: center;
+  margin-bottom: 3px;
+}
+
+.key {
+  width: 27px;
+  height: 25px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  color: var(--txt3);
+  transition: var(--transition);
+}
+
+/* ── Action buttons below results ─────────── */
+.rbtns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}

@@ -1,0 +1,101 @@
+/* ═══════════════════════════════════════════
+   ads.css — Advertisement column & slot styles
+   Edit this file to change:
+   - Ad column width (--ad-width)
+   - Ad slot sizes
+   - Placeholder ad box appearance
+═══════════════════════════════════════════ */
+
+/* ── Ad sidebar column ────────────────────── */
+.ad-side {
+  width: 155px;              /* ← Change sidebar width here */
+  min-width: 130px;
+  flex-shrink: 0;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* ── Generic ad block (placeholder) ──────── */
+.ad-block {
+  background: var(--glass);
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 8px;
+  text-align: center;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.ad-block:hover {
+  border-color: var(--acc1);
+  background: var(--acc3);
+}
+
+.ad-block svg {
+  opacity: 0.35;
+}
+
+.ad-label {
+  font-size: 10px;
+  color: var(--txt3);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+
+.ad-size {
+  font-size: 9px;
+  color: var(--txt3);
+  opacity: 0.5;
+  margin-top: 2px;
+}
+
+/* ── Specific slot sizes ──────────────────── */
+
+/* Top banner slot — short horizontal */
+.ad-banner-top {
+  height: 80px;
+  flex-shrink: 0;
+  flex-direction: row;
+  gap: 12px;
+}
+
+/* Tall skyscraper — fills remaining space */
+.ad-tall {
+  flex: 1;
+  min-height: 350px;
+}
+
+/* Square box ad */
+.ad-square {
+  height: 170px;
+  flex-shrink: 0;
+}
+
+/* ── Bottom banner across main content ────── */
+#ad-bot {
+  background: var(--glass);
+  border: 1px dashed rgba(255, 255, 255, 0.10);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--txt3);
+  letter-spacing: 0.4px;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 70px;
+}

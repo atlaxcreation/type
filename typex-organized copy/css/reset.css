@@ -1,0 +1,30 @@
+/* ═══════════════════════════════════════════
+   reset.css — Base reset & body styles
+   Edit this file to change:
+   - Base font
+   - Body background
+   - Box-sizing rules
+═══════════════════════════════════════════ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100vh;
+  background: var(--bg1);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(96, 165, 250, 0.3);
+  color: #e2e8f0;
+}
